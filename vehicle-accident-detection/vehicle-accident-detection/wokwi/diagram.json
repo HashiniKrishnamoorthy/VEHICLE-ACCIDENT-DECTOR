@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Hashini Krishnamoorthy",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -170, "left": 10, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "cancel", "top": 260, "left": 20, "attrs": { "color": "green", "label": "CANCEL" } },
+    { "type": "wokwi-pushbutton", "id": "sos", "top": 260, "left": 140, "attrs": { "color": "red", "label": "SOS" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 240, "left": 270, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 240, "left": 360, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 310, "left": 380, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "lcd1:VSS", "uno:GND.1", "black", [] ],
+    [ "lcd1:VDD", "uno:5V", "red", [] ],
+    [ "lcd1:RW", "uno:GND.1", "black", [] ],
+    [ "lcd1:RS", "uno:12", "blue", [] ],
+    [ "lcd1:E", "uno:11", "purple", [] ],
+    [ "lcd1:D4", "uno:10", "green", [] ],
+    [ "lcd1:D5", "uno:9", "green", [] ],
+    [ "lcd1:D6", "uno:8", "green", [] ],
+    [ "lcd1:D7", "uno:7", "green", [] ],
+    [ "lcd1:A", "uno:5V", "red", [] ],
+    [ "lcd1:K", "uno:GND.1", "black", [] ],
+    [ "cancel:1.l", "uno:2", "green", [] ],
+    [ "cancel:2.l", "uno:GND.2", "black", [] ],
+    [ "sos:1.l", "uno:A1", "red", [] ],
+    [ "sos:2.l", "uno:GND.2", "black", [] ],
+    [ "bz1:2", "uno:5", "orange", [] ],
+    [ "bz1:1", "uno:GND.3", "black", [] ],
+    [ "led1:A", "uno:6", "red", [] ],
+    [ "led1:C", "r1:1", "black", [] ],
+    [ "r1:2", "uno:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
